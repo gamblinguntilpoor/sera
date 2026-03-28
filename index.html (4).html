@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SERA — Investor Deck 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080807;
+  --bg2: #0e0e0c;
+  --bg3: #141410;
+  --bg4: #1c1c18;
+  --gold: #C9A84C;
+  --gold2: #E8C97A;
+  --gold3: rgba(201,168,76,0.15);
+  --gold4: rgba(201,168,76,0.06);
+  --cream: #F5F0E8;
+  --cream2: rgba(245,240,232,0.7);
+  --cream3: rgba(245,240,232,0.4);
+  --cream4: rgba(245,240,232,0.12);
+  --green: #3DAA6E;
+  --green2: rgba(61,170,110,0.15);
+  --red: #D4574A;
+  --amber: #D4963A;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: 'DM Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* GRAIN OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.4;
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 48px;
+  background: linear-gradient(to bottom, rgba(8,8,7,0.98) 60%, transparent);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+.nav-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--cream3);
+  text-transform: uppercase;
+}
+.nav-dots {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.nav-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--cream4);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.nav-dot.active { background: var(--gold); }
+
+/* SLIDE BASE */
+.slide {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 100px 48px 72px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SLIDE NUMBERS */
+.slide-num {
+  position: absolute;
+  bottom: 36px;
+  right: 48px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--cream4);
+}
+
+/* GOLD RULE */
+.rule {
+  width: 48px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 24px;
+}
+.rule-full {
+  width: 100%;
+  height: 0.5px;
+  background: rgba(201,168,76,0.2);
+  margin: 28px 0;
+}
+
+/* EYEBROW */
+.eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 1 — COVER
+═══════════════════════════════════════════ */
+#s1 {
+  background: var(--bg);
+  justify-content: flex-end;
+  padding-bottom: 80px;
+}
+#s1::before {
+  content: 'SERA';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(180px, 28vw, 340px);
+  font-weight: 700;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(201,168,76,0.08);
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.cover-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1.15;
+  max-width: 720px;
+  margin-bottom: 32px;
+}
+.cover-tagline em {
+  font-style: italic;
+  color: var(--gold);
+}
+.cover-sub {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--cream3);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cover-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.badge {
+  padding: 6px 14px;
+  border: 0.5px solid rgba(201,168,76,0.3);
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 2 — THE SECRET
+═══════════════════════════════════════════ */
+#s2 { background: var(--bg2); }
+.secret-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  max-width: 1200px;
+}
+.secret-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(80px, 14vw, 180px);
+  font-weight: 300;
+  line-height: 0.9;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.secret-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--cream3);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.secret-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(22px, 2.8vw, 34px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--cream2);
+}
+.secret-body strong {
+  color: var(--cream);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 3 — THE PROBLEM
+═══════════════════════════════════════════ */
+#s3 { background: var(--bg); }
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 40px;
+  max-width: 1100px;
+}
+.problem-card {
+  background: var(--bg3);
+  padding: 36px 28px;
+  position: relative;
+  overflow: hidden;
+}
+.problem-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 100%;
+  background: var(--gold3);
+}
+.p-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+.p-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.p-body {
+  font-size: 13px;
+  color: var(--cream3);
+  line-height: 1.65;
+}
+.p-stat {
+  margin-top: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--red);
+}
+.problem-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 300;
+  line-height: 1.3;
+  max-width: 800px;
+}
+.problem-headline strong { color: var(--gold); font-weight: 600; }
+
+/* ═══════════════════════════════════════════
+   SLIDE 4 — THE SOLUTION
+═══════════════════════════════════════════ */
+#s4 { background: var(--bg2); }
+.solution-steps {
+  display: flex;
+  gap: 0;
+  max-width: 1100px;
+  margin-top: 40px;
+}
+.step {
+  flex: 1;
+  padding: 36px 28px;
+  border-left: 0.5px solid rgba(201,168,76,0.15);
+  position: relative;
+}
+.step:first-child { border-left: none; }
+.step-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.step-body {
+  font-size: 13px;
+  color: var(--cream3);
+  line-height: 1.65;
+}
+.solution-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 300;
+  max-width: 800px;
+  line-height: 1.3;
+}
+.solution-headline em { font-style: italic; color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 5 — THE MOAT
+═══════════════════════════════════════════ */
+#s5 { background: var(--bg); }
+.moat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  max-width: 1100px;
+  margin-top: 40px;
+}
+.moat-card {
+  background: var(--bg3);
+  padding: 40px 36px;
+}
+.moat-card.gold-card {
+  background: var(--gold3);
+  border: 0.5px solid rgba(201,168,76,0.25);
+}
+.moat-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.moat-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.moat-body {
+  font-size: 13px;
+  color: var(--cream3);
+  line-height: 1.7;
+}
+.moat-body strong { color: var(--cream2); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 6 — BUSINESS MODEL
+═══════════════════════════════════════════ */
+#s6 { background: var(--bg2); }
+.model-table {
+  width: 100%;
+  max-width: 1100px;
+  border-collapse: collapse;
+  margin-top: 36px;
+}
+.model-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream4);
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid rgba(201,168,76,0.2);
+}
+.model-table td {
+  padding: 18px 16px;
+  font-size: 13px;
+  color: var(--cream2);
+  border-bottom: 0.5px solid rgba(245,240,232,0.04);
+  vertical-align: middle;
+}
+.model-table td.bold { color: var(--cream); font-weight: 500; }
+.model-table td.gold { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; }
+.model-table td.green { color: var(--green); font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 500; }
+.model-table td.amber { color: var(--amber); font-family: 'DM Mono', monospace; font-size: 15px; }
+.model-table tr:hover td { background: rgba(245,240,232,0.02); }
+.scenario-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--gold3);
+  color: var(--gold);
+  margin-right: 8px;
+  vertical-align: middle;
+}
+.model-table tr.best td { background: rgba(61,170,110,0.05); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 7 — UNIT ECONOMICS
+═══════════════════════════════════════════ */
+#s7 { background: var(--bg); }
+.ue-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: start;
+  max-width: 1100px;
+  margin-top: 36px;
+}
+.ue-example {
+  background: var(--bg3);
+  padding: 36px;
+  border: 0.5px solid rgba(201,168,76,0.15);
+}
+.ue-ex-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--cream4);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.ue-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ue-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--bg4);
+}
+.ue-row.header { background: var(--bg2); }
+.ue-row.total { background: var(--gold3); border: 0.5px solid rgba(201,168,76,0.2); }
+.ue-party { font-size: 12px; color: var(--cream3); }
+.ue-amount { font-family: 'DM Mono', monospace; font-size: 14px; font-weight: 500; }
+.ue-amount.sera { color: var(--gold); }
+.ue-amount.club { color: var(--green); }
+.ue-amount.promoter { color: var(--cream2); }
+.ue-amount.member { color: var(--amber); }
+.ue-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.ue-metric {
+  padding: 24px;
+  background: var(--bg3);
+}
+.ue-metric-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.ue-metric-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--cream3);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 8 — MARKET
+═══════════════════════════════════════════ */
+#s8 { background: var(--bg2); }
+.market-circles {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  margin: 48px 0 36px;
+}
+.circle-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.circle {
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 0.5px solid rgba(201,168,76,0.25);
+}
+.c1 { width: 280px; height: 280px; background: rgba(201,168,76,0.06); }
+.c2 { width: 200px; height: 200px; background: rgba(201,168,76,0.1); }
+.c3 { width: 130px; height: 130px; background: rgba(201,168,76,0.18); }
+.circle-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 500;
+  color: var(--gold2);
+}
+.circle-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: var(--cream3);
+  text-align: center;
+  margin-top: 4px;
+}
+.circle-sub {
+  font-size: 11px;
+  color: var(--cream4);
+  text-align: center;
+  margin-top: 8px;
+  max-width: 120px;
+  font-family: 'DM Mono', monospace;
+}
+.market-notes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 1100px;
+}
+.mkt-note {
+  background: var(--bg3);
+  padding: 20px;
+}
+.mkt-note-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+.mkt-note-lbl { font-size: 11px; color: var(--cream3); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 9 — GO TO MARKET
+═══════════════════════════════════════════ */
+#s9 { background: var(--bg); }
+.gtm-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  max-width: 1100px;
+  margin-top: 36px;
+  align-items: start;
+}
+.gtm-phases {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.phase {
+  padding: 24px 28px;
+  background: var(--bg3);
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.phase.active { background: var(--gold3); border-left: 2px solid var(--gold); }
+.phase-month {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  min-width: 60px;
+  padding-top: 2px;
+}
+.phase-content {}
+.phase-title { font-size: 14px; font-weight: 500; color: var(--cream); margin-bottom: 4px; }
+.phase-body { font-size: 12px; color: var(--cream3); line-height: 1.55; }
+.gtm-right {}
+.gtm-stat-block {
+  background: var(--bg3);
+  padding: 28px;
+  margin-bottom: 2px;
+}
+.gtm-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 1;
+}
+.gtm-stat-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--cream3);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.gtm-stat-sub { font-size: 12px; color: var(--cream3); margin-top: 8px; }
+
+/* ═══════════════════════════════════════════
+   SLIDE 10 — VENUES
+═══════════════════════════════════════════ */
+#s10 { background: var(--bg2); }
+.venues-header {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+  margin: 36px 0 20px;
+  max-width: 1100px;
+}
+.v-stat {
+  padding: 20px;
+  background: var(--bg3);
+}
+.v-stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--gold);
+}
+.v-stat-lbl { font-size: 11px; color: var(--cream3); margin-top: 2px; }
+.venues-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  max-width: 1100px;
+}
+.city-col {}
+.city-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 8px 10px;
+  border-bottom: 0.5px solid rgba(201,168,76,0.2);
+  margin-bottom: 2px;
+}
+.venue-chip {
+  background: var(--bg3);
+  padding: 8px 10px;
+  margin-bottom: 2px;
+  font-size: 10px;
+  color: var(--cream3);
+  line-height: 1.4;
+}
+.venue-chip.p1 { border-left: 2px solid var(--green); }
+.venue-chip.p2 { border-left: 2px solid var(--amber); }
+.venue-chip.p3 { border-left: 2px solid var(--bg4); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 11 — FINANCIALS
+═══════════════════════════════════════════ */
+#s11 { background: var(--bg); }
+.fin-kpis {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 2px;
+  max-width: 1100px;
+  margin: 36px 0 20px;
+}
+.fin-kpi {
+  background: var(--bg3);
+  padding: 24px 20px;
+}
+.fin-year {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: var(--cream4);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.fin-rev {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.fin-gmv { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--cream3); margin-bottom: 8px; }
+.fin-margin { font-size: 11px; color: var(--green); }
+.fin-cities { font-size: 10px; color: var(--cream4); margin-top: 4px; }
+.fin-bar-wrap {
+  max-width: 1100px;
+  margin-bottom: 16px;
+}
+.fin-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+.fin-bar-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: var(--cream3);
+  width: 60px;
+  flex-shrink: 0;
+}
+.fin-bar-track { flex: 1; height: 4px; background: var(--bg3); }
+.fin-bar-fill { height: 100%; background: var(--gold); }
+.fin-bar-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  min-width: 60px;
+  text-align: right;
+}
+.fin-assumptions {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 2px;
+  max-width: 1100px;
+}
+.fin-ass {
+  background: var(--bg3);
+  padding: 16px 20px;
+  font-size: 12px;
+  color: var(--cream3);
+  line-height: 1.55;
+}
+.fin-ass strong { color: var(--cream2); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 12 — WHY NOW
+═══════════════════════════════════════════ */
+#s12 { background: var(--bg2); }
+.whynow-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 2px;
+  max-width: 1000px;
+  margin-top: 36px;
+}
+.wn-card {
+  background: var(--bg3);
+  padding: 36px;
+}
+.wn-card.accent {
+  background: var(--gold3);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.wn-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.wn-body { font-size: 13px; color: var(--cream3); line-height: 1.7; }
+.wn-body strong { color: var(--cream2); }
+
+/* ═══════════════════════════════════════════
+   SLIDE 13 — TEAM
+═══════════════════════════════════════════ */
+#s13 { background: var(--bg); }
+.team-layout {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 1100px;
+  margin-top: 36px;
+}
+.team-card {
+  background: var(--bg3);
+  padding: 40px 32px;
+}
+.team-card.lead {
+  background: var(--gold3);
+  border: 0.5px solid rgba(201,168,76,0.2);
+}
+.team-role {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.team-equity {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 12px;
+}
+.team-owns {
+  font-size: 12px;
+  color: var(--cream3);
+  line-height: 1.65;
+  border-top: 0.5px solid rgba(245,240,232,0.08);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.team-owns strong { color: var(--cream2); display: block; margin-bottom: 4px; }
+.hire-section { margin-top: 2px; max-width: 1100px; }
+.hire-row {
+  display: flex;
+  gap: 0;
+  background: var(--bg3);
+  margin-bottom: 2px;
+}
+.hire-cell {
+  flex: 1;
+  padding: 14px 16px;
+  font-size: 12px;
+  color: var(--cream3);
+  border-right: 0.5px solid rgba(245,240,232,0.04);
+}
+.hire-cell:first-child { color: var(--cream2); font-weight: 500; }
+.hire-cell:last-child { border: none; }
+.hire-hdr {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2px;
+}
+.hire-hdr-cell {
+  flex: 1;
+  padding: 8px 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream4);
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 14 — THE ASK
+═══════════════════════════════════════════ */
+#s14 { background: var(--bg2); }
+.ask-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1100px;
+  margin-top: 36px;
+}
+.ask-main {}
+.ask-amount {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(60px, 10vw, 120px);
+  font-weight: 300;
+  color: var(--gold);
+  line-height: 0.9;
+  margin-bottom: 4px;
+}
+.ask-valuation {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--cream3);
+  letter-spacing: 0.14em;
+  margin-bottom: 32px;
+}
+.ask-uses {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ask-use-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 0.5px solid rgba(245,240,232,0.06);
+  font-size: 13px;
+}
+.ask-use-row span:first-child { color: var(--cream2); }
+.ask-use-row span:last-child { font-family: 'DM Mono', monospace; color: var(--gold); }
+.ask-use-row.total span { color: var(--cream); font-weight: 500; }
+.ask-right {}
+.ask-milestones {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ask-milestone {
+  background: var(--bg3);
+  padding: 20px 24px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.ask-ms-month {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  min-width: 64px;
+}
+.ask-ms-content {}
+.ask-ms-title { font-size: 13px; color: var(--cream); margin-bottom: 2px; }
+.ask-ms-body { font-size: 11px; color: var(--cream3); }
+.seis-note {
+  margin-top: 20px;
+  padding: 16px 20px;
+  background: var(--gold3);
+  border: 0.5px solid rgba(201,168,76,0.25);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   SLIDE 15 — EXIT / FINAL
+═══════════════════════════════════════════ */
+#s15 { background: var(--bg); justify-content: center; }
+.exit-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  max-width: 1100px;
+  align-items: center;
+}
+.exit-comps {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.comp-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--bg3);
+}
+.comp-row.sera {
+  background: var(--gold3);
+  border: 0.5px solid rgba(201,168,76,0.3);
+}
+.comp-name { font-size: 14px; color: var(--cream2); font-weight: 500; }
+.comp-name.gold { color: var(--gold); }
+.comp-vals { text-align: right; }
+.comp-exit { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--gold2); }
+.comp-multiple { font-size: 11px; color: var(--cream3); margin-top: 2px; }
+.exit-right {}
+.exit-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  line-height: 1.25;
+  margin-bottom: 24px;
+}
+.exit-headline em { color: var(--gold); font-style: italic; }
+.exit-acquirers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 28px;
+}
+.acquirer {
+  background: var(--bg3);
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--cream3);
+}
+.acquirer strong { display: block; color: var(--cream2); margin-bottom: 4px; font-size: 13px; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide > * {
+  animation: fadeUp 0.6s ease both;
+}
+.slide > *:nth-child(1) { animation-delay: 0.1s; }
+.slide > *:nth-child(2) { animation-delay: 0.2s; }
+.slide > *:nth-child(3) { animation-delay: 0.3s; }
+.slide > *:nth-child(4) { animation-delay: 0.4s; }
+.slide > *:nth-child(5) { animation-delay: 0.5s; }
+
+/* ── TABLET ─────────────────────────── */
+@media (max-width: 900px) {
+  .slide { padding: 88px 28px 64px; }
+  nav { padding: 16px 24px; }
+  .nav-meta { display: none; }
+
+  .secret-layout,
+  .ue-layout,
+  .ask-layout,
+  .exit-layout,
+  .gtm-layout { grid-template-columns: 1fr; gap: 28px; }
+
+  .problem-grid,
+  .moat-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+
+  .fin-kpis { grid-template-columns: 1fr 1fr; }
+  .venues-grid { grid-template-columns: repeat(4, 1fr); }
+  .market-notes { grid-template-columns: 1fr 1fr; }
+  .whynow-grid { grid-template-columns: 1fr; }
+  .team-layout { grid-template-columns: 1fr 1fr; }
+  .exit-acquirers { grid-template-columns: 1fr 1fr; }
+
+  .solution-steps { flex-direction: column; }
+  .step { border-left: none; border-top: 0.5px solid rgba(201,168,76,0.15); padding: 24px 0; }
+  .step:first-child { border-top: none; }
+
+  .market-circles { flex-wrap: wrap; justify-content: center; }
+}
+
+/* ── MOBILE ─────────────────────────── */
+@media (max-width: 600px) {
+  .slide { padding: 80px 20px 60px; min-height: auto; padding-top: 80px; }
+  nav { padding: 14px 20px; }
+  .nav-dots { display: none; }
+
+  /* Cover */
+  #s1::before { font-size: 28vw; }
+  .cover-tagline { font-size: clamp(28px, 8vw, 40px); }
+  .cover-badges { gap: 8px; }
+  .badge { font-size: 8px; padding: 5px 10px; }
+
+  /* Secret */
+  .secret-layout { grid-template-columns: 1fr; gap: 24px; }
+  .secret-number { font-size: clamp(64px, 20vw, 100px); }
+
+  /* Problem */
+  .problem-grid { grid-template-columns: 1fr; }
+  .problem-headline { font-size: clamp(22px, 6vw, 32px); }
+
+  /* Solution */
+  .solution-steps { flex-direction: column; }
+  .solution-headline { font-size: clamp(22px, 6vw, 32px); }
+
+  /* Moat */
+  .moat-grid { grid-template-columns: 1fr; }
+
+  /* Business model table — make scrollable */
+  .model-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; width: 100%; }
+  .model-table { min-width: 600px; }
+
+  /* Unit economics */
+  .ue-layout { grid-template-columns: 1fr; gap: 20px; }
+  .ue-metric-val { font-size: 36px; }
+
+  /* Market */
+  .market-circles { flex-direction: column; align-items: center; gap: 16px; }
+  .c1 { width: 200px; height: 200px; }
+  .c2 { width: 160px; height: 160px; }
+  .c3 { width: 110px; height: 110px; }
+  .market-notes { grid-template-columns: 1fr 1fr; }
+
+  /* GTM */
+  .gtm-layout { grid-template-columns: 1fr; gap: 20px; }
+
+  /* Venues */
+  .venues-grid { grid-template-columns: 1fr 1fr; }
+  .venues-header { grid-template-columns: 1fr 1fr; }
+
+  /* Financials */
+  .fin-kpis { grid-template-columns: 1fr; }
+  .fin-assumptions { grid-template-columns: 1fr; }
+
+  /* Why now */
+  .whynow-grid { grid-template-columns: 1fr; }
+
+  /* Team */
+  .team-layout { grid-template-columns: 1fr; }
+  /* Hire table — scrollable */
+  .hire-section { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .hire-row, .hire-hdr { min-width: 540px; }
+
+  /* Ask */
+  .ask-layout { grid-template-columns: 1fr; gap: 24px; }
+  .ask-amount { font-size: clamp(52px, 16vw, 80px); }
+  .ask-use-row { flex-direction: column; gap: 2px; }
+  .ask-use-row span:last-child { font-size: 14px; }
+
+  /* Exit */
+  .exit-layout { grid-template-columns: 1fr; gap: 24px; }
+  .exit-headline { font-size: clamp(22px, 6vw, 32px); }
+  .exit-acquirers { grid-template-columns: 1fr; }
+
+  /* Slide number */
+  .slide-num { bottom: 16px; right: 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SERA</div>
+  <div class="nav-dots" id="navDots"></div>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <div class="nav-counter" id="navCounter" style="font-family:'DM Mono',monospace;font-size:10px;color:var(--cream3);letter-spacing:0.14em;display:none;">01 / 15</div>
+    <div class="nav-meta">Strictly Confidential · 2026</div>
+  </div>
+</nav>
+
+<!-- ══════════ SLIDE 1 — COVER ══════════ -->
+<section class="slide" id="s1" data-slide="1">
+  <div class="cover-sub">Series — Pre-Seed Investment Opportunity</div>
+  <div class="cover-tagline">
+    The global infrastructure for<br>
+    <em>premium nightlife</em> bookings.
+  </div>
+  <div class="rule"></div>
+  <div style="font-family:'Cormorant Garamond',serif; font-size:18px; color:var(--cream3); max-width:520px; line-height:1.6; margin-bottom:28px;">
+    Every VIP table. Every city. Every night. Booked in 60 seconds — and the promoter earns even when they're not in the room.
+  </div>
+  <div class="cover-badges">
+    <div class="badge">£1.5M Raise</div>
+    <div class="badge">£10M Pre-Money</div>
+    <div class="badge">SEIS / EIS Qualifying</div>
+    <div class="badge">98% Gross Margin</div>
+    <div class="badge">£0 Member CAC</div>
+    <div class="badge">29 Venues Identified</div>
+  </div>
+  <div class="slide-num">01 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 2 — THE SECRET ══════════ -->
+<section class="slide" id="s2" data-slide="2">
+  <div class="eyebrow">The Insight</div>
+  <div class="secret-layout">
+    <div>
+      <div class="secret-number">£0</div>
+      <div class="secret-label">What a top London promoter earns when their client books a VIP table without them</div>
+      <div style="height:1px;background:rgba(201,168,76,0.2);margin:28px 0;"></div>
+      <div class="secret-body">
+        The promoter is the most powerful operator in UHNW nightlife. They move <strong>millions of pounds</strong> in table spend every year. But the moment their client books independently — on a Tuesday in Dubai, at a Sunday session in Ibiza — that promoter earns <strong>nothing</strong>.<br><br>
+        That gap is SERA's entire business.
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--bg3);padding:36px;margin-bottom:2px;">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--cream4);text-transform:uppercase;margin-bottom:16px;">The comparison that closes every promoter</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--red);margin-bottom:4px;">£0</div>
+        <div style="font-size:12px;color:var(--cream3);">What they earn today when clients self-book</div>
+        <div style="height:1px;background:rgba(245,240,232,0.06);margin:20px 0;"></div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--green);margin-bottom:4px;">£500 / booking</div>
+        <div style="font-size:12px;color:var(--cream3);">What they earn with SERA (5% domestic passive)</div>
+      </div>
+      <div style="background:var(--gold3);border:0.5px solid rgba(201,168,76,0.2);padding:24px 36px;">
+        <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.14em;color:var(--gold);margin-bottom:8px;">The LOIS programme</div>
+        <div style="font-size:13px;color:var(--cream2);line-height:1.6;">Every client a promoter refers to SERA is permanently attributed to them. Every self-booking that client makes — in any city, at any venue, forever — earns the promoter passive income. The comparison is always vs £0.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">02 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 3 — THE PROBLEM ══════════ -->
+<section class="slide" id="s3" data-slide="3">
+  <div class="eyebrow">The Problem</div>
+  <div class="problem-headline">
+    A market worth <strong>billions</strong> still runs on <strong>WhatsApp.</strong>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="p-icon">💬</div>
+      <div class="p-title">No Infrastructure</div>
+      <div class="p-body">A promoter texts a client. Client texts back. Promoter texts the venue. There is no confirmation, no floor plan, no price transparency, no data. A $10,000 transaction on a sticky note.</div>
+      <div class="p-stat">100% WhatsApp</div>
+    </div>
+    <div class="problem-card">
+      <div class="p-icon">✈️</div>
+      <div class="p-title">The International Guest Problem</div>
+      <div class="p-body">A guest lands from Riyadh, New York, or Mumbai. They have no London promoter. The hotel concierge upsells them a worse table at a higher price. Or they don't go at all.</div>
+      <div class="p-stat">No Route In</div>
+    </div>
+    <div class="problem-card">
+      <div class="p-icon">💸</div>
+      <div class="p-title">Promoter Income Is Broken</div>
+      <div class="p-body">Top promoters move £2–5M/year in table spend. But their income stops the moment a client goes out without them. No passive income. No data. No asset. Just a book of contacts in their phone.</div>
+      <div class="p-stat">£0 passive</div>
+    </div>
+  </div>
+  <div class="slide-num">03 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 4 — THE SOLUTION ══════════ -->
+<section class="slide" id="s4" data-slide="4">
+  <div class="eyebrow">The Solution</div>
+  <div class="solution-headline">
+    Open the app. See the floor.<br>Book the table. <em>Say your name at the door.</em>
+  </div>
+  <div class="solution-steps">
+    <div class="step">
+      <div class="step-num">01 — GPS</div>
+      <div class="step-title">Detected in Mayfair</div>
+      <div class="step-body">Every premium club open tonight appears. Live floor plan, real tables, real prices for tonight — not some average minimum from a website.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">02 — Floor</div>
+      <div class="step-title">Pick Your Table</div>
+      <div class="step-body">Interactive SVG floor map. See exactly where you're sitting. Tap Table T6. See the sightline to the booth. Tonight's minimum spend shown instantly.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">03 — Pay</div>
+      <div class="step-title">Apple Pay. Done.</div>
+      <div class="step-body">Deposit confirmed in 60 seconds. Reservation pushes directly into the venue's SevenRooms. The booking just appears — source: SERA. No QR code. No screenshot.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">04 — Arrive</div>
+      <div class="step-title">Say Your Name</div>
+      <div class="step-body">That's it. The standard of Annabel's at the speed of Uber. No promoter chase, no hotel concierge, no WhatsApp thread. Just a name at the door.</div>
+    </div>
+  </div>
+  <div style="max-width:1100px;background:var(--gold3);border:0.5px solid rgba(201,168,76,0.2);padding:20px 28px;margin-top:2px;font-family:'DM Mono',monospace;font-size:11px;color:var(--gold);letter-spacing:0.12em;">
+    TECHNICAL MOAT — Every booking pushes directly into SevenRooms via API. Venues install nothing. Change nothing. The reservation appears with source tag: SERA. This is the moat no competitor can replicate without the same API partnership.
+  </div>
+  <div class="slide-num">04 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 5 — THE MOAT ══════════ -->
+<section class="slide" id="s5" data-slide="5">
+  <div class="eyebrow">Competitive Advantage</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:300;max-width:700px;margin-bottom:8px;">Four moats. Each one alone is hard. All four together is <em style="color:var(--gold);">displacement-proof.</em></div>
+  <div class="moat-grid">
+    <div class="moat-card gold-card">
+      <div class="moat-num">01</div>
+      <div class="moat-title">SevenRooms API Integration</div>
+      <div class="moat-body">Every premium club globally runs SevenRooms. SERA pushes bookings directly in — no venue integration required. <strong>This API partnership must be formalised before seed close.</strong> Once locked, any competitor starts from zero with every venue individually.</div>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">02</div>
+      <div class="moat-title">Permanent Attribution</div>
+      <div class="moat-body">Every member is attributed to a promoter at signup — permanently. No subsequent promoter can override it. This creates <strong>a web of permanently locked economic relationships</strong> that becomes more valuable and harder to replicate with every new member.</div>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">03</div>
+      <div class="moat-title">£0 Member CAC — Forever</div>
+      <div class="moat-body">Members join only through promoter invites or member referrals. No paid acquisition. No social ads. No influencer deals. Every member who joins is incentivised to invite others — <strong>1% of their referred friends' spend, forever.</strong> CAC is structurally zero.</div>
+    </div>
+    <div class="moat-card">
+      <div class="moat-num">04</div>
+      <div class="moat-title">The Portable Book</div>
+      <div class="moat-body">A promoter's entire client book — every booking, every commission, every passive income stream — lives in SERA's dashboard. After 6 months, switching cost is enormous. <strong>Their professional income is now SERA's infrastructure.</strong> No rational promoter leaves.</div>
+    </div>
+  </div>
+  <div class="slide-num">05 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 6 — BUSINESS MODEL ══════════ -->
+<section class="slide" id="s6" data-slide="6">
+  <div class="eyebrow">Business Model</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,38px);font-weight:300;max-width:700px;margin-bottom:4px;">Five scenarios. Every party <em style="color:var(--gold);">always says yes.</em> On a £10,000 table:</div>
+  <div class="model-table-wrap">
+  <table class="model-table">
+    <thead>
+      <tr>
+        <th style="width:30%;">Scenario</th>
+        <th>Who books</th>
+        <th>Club pays</th>
+        <th>Promoter earns</th>
+        <th>SERA earns</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="bold"><span class="scenario-tag">1</span>Promoter via dashboard</td>
+        <td>Promoter</td>
+        <td>Variable rate + <span style="color:var(--gold);">2% to SERA</span></td>
+        <td class="amber">£1,000–1,500 (unchanged)</td>
+        <td class="gold">£200 · 2%</td>
+      </tr>
+      <tr class="best">
+        <td class="bold"><span class="scenario-tag">2</span>Organic direct · no promoter</td>
+        <td>Member</td>
+        <td>8% to SERA</td>
+        <td style="color:var(--cream4);">—</td>
+        <td class="green">£800 · 8%</td>
+      </tr>
+      <tr>
+        <td class="bold"><span class="scenario-tag">3</span>Member referral (1% rule)</td>
+        <td>Member</td>
+        <td>8% to SERA</td>
+        <td class="amber">£100 (1% to referrer)</td>
+        <td class="gold">£700 · 7%</td>
+      </tr>
+      <tr>
+        <td class="bold"><span class="scenario-tag">4A</span>Promoter ref · domestic</td>
+        <td>Member</td>
+        <td>8% to SERA</td>
+        <td class="amber">£500 (5% passive)</td>
+        <td class="gold">£300 · 3%</td>
+      </tr>
+      <tr>
+        <td class="bold"><span class="scenario-tag">4B</span>Promoter ref · international</td>
+        <td>Member</td>
+        <td>8% to SERA</td>
+        <td class="amber">£100 (1% passive)</td>
+        <td class="gold">£700 · 7%</td>
+      </tr>
+      <tr class="best">
+        <td class="bold"><span class="scenario-tag">5</span>Bid event · £18k winning bid</td>
+        <td>Member (auction)</td>
+        <td>15% of winning bid</td>
+        <td class="amber">£900 (5% if referred)</td>
+        <td class="green">£1,800 net · ~10%</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="display:flex;gap:2px;max-width:1100px;margin-top:2px;">
+    <div style="flex:1;background:var(--bg3);padding:16px 20px;font-size:12px;color:var(--cream3);">Clubs save vs promoter (10–15%). SERA is cheaper and delivers guests they couldn't reach.</div>
+    <div style="flex:1;background:var(--bg3);padding:16px 20px;font-size:12px;color:var(--cream3);">2% is a fee on top — <strong style="color:var(--cream2);">never from the promoter.</strong> Their income is identical to before SERA existed.</div>
+    <div style="flex:1;background:var(--bg3);padding:16px 20px;font-size:12px;color:var(--cream3);">Members join free. 1% passive income on everyone they invite. Every referral is self-interested.</div>
+  </div>
+  <div class="slide-num">06 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 7 — UNIT ECONOMICS ══════════ -->
+<section class="slide" id="s7" data-slide="7">
+  <div class="eyebrow">Unit Economics</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:300;max-width:700px;margin-bottom:8px;">The math on <em style="color:var(--gold);">a single Solomun night</em> at Maddox.</div>
+  <div class="ue-layout">
+    <div>
+      <div class="ue-example">
+        <div class="ue-ex-title">Scenario — Bid event · Solomun at Maddox · 8 tables</div>
+        <div class="ue-flow">
+          <div class="ue-row header">
+            <span class="ue-party" style="color:var(--cream2);font-weight:500;">Winning bid per table</span>
+            <span class="ue-amount" style="color:var(--cream2);">£18,000</span>
+          </div>
+          <div class="ue-row">
+            <span class="ue-party">Club keeps (85%)</span>
+            <span class="ue-amount club">£15,300</span>
+          </div>
+          <div class="ue-row">
+            <span class="ue-party">Promoter earns (5% if referred)</span>
+            <span class="ue-amount promoter">£900</span>
+          </div>
+          <div class="ue-row total">
+            <span class="ue-party" style="color:var(--gold);font-weight:500;">SERA earns net (per table)</span>
+            <span class="ue-amount sera">£1,800</span>
+          </div>
+          <div class="ue-row" style="background:rgba(201,168,76,0.04);">
+            <span class="ue-party">× 8 tables · one night</span>
+            <span class="ue-amount sera">£14,400</span>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;background:var(--bg2);font-family:'DM Mono',monospace;font-size:10px;color:var(--cream3);line-height:1.6;">
+          Club comparison: Standard promoter booking = £8,575 per table. Bid event = £15,300. That's <span style="color:var(--green);">+£6,725 per table</span> the club earns more. Clubs request bid events. They don't just accept them.
+        </div>
+      </div>
+      <div class="ue-example" style="margin-top:2px;">
+        <div class="ue-ex-title">Scenario — Standard direct · London · 1 member · 2× per month</div>
+        <div class="ue-flow">
+          <div class="ue-row header">
+            <span class="ue-party" style="color:var(--cream2);">Avg actual spend</span>
+            <span class="ue-amount" style="color:var(--cream2);">£3,000</span>
+          </div>
+          <div class="ue-row">
+            <span class="ue-party">SERA commission (8%)</span>
+            <span class="ue-amount sera">£240 / booking</span>
+          </div>
+          <div class="ue-row total">
+            <span class="ue-party" style="color:var(--gold);">SERA revenue · this member · annual</span>
+            <span class="ue-amount sera">£5,760</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="ue-metrics">
+      <div class="ue-metric">
+        <div class="ue-metric-val">98%</div>
+        <div class="ue-metric-lbl">Gross margin</div>
+        <div style="font-size:11px;color:var(--cream3);margin-top:6px;">Software economics. Zero COGS. No physical product. No fulfilment cost.</div>
+      </div>
+      <div class="ue-metric">
+        <div class="ue-metric-val">£0</div>
+        <div class="ue-metric-lbl">Member CAC — forever</div>
+        <div style="font-size:11px;color:var(--cream3);margin-top:6px;">Every member arrives via referral. No paid acquisition by design and by constraint.</div>
+      </div>
+      <div class="ue-metric">
+        <div class="ue-metric-val">3.7%</div>
+        <div class="ue-metric-lbl">Blended rate on GMV · Year 1</div>
+        <div style="font-size:11px;color:var(--cream3);margin-top:6px;">Rises to 8.8% by Year 5 as booking mix shifts from active (2%) to organic direct (8%).</div>
+      </div>
+      <div class="ue-metric">
+        <div class="ue-metric-val">Mo. 8</div>
+        <div class="ue-metric-lbl">Break-even · London alone</div>
+        <div style="font-size:11px;color:var(--cream3);margin-top:6px;">Before Dubai or Ibiza generate revenue. Conservatively modelled at £3,000 avg spend.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 8 — MARKET ══════════ -->
+<section class="slide" id="s8" data-slide="8">
+  <div class="eyebrow">Market Size</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:300;max-width:700px;">A real market. Real numbers. Not a fantasy TAM.</div>
+  <div class="market-circles">
+    <div class="circle-wrap">
+      <div class="circle c1">
+        <div class="circle-val">£12B+</div>
+        <div class="circle-lbl">Global premium<br>nightlife spend</div>
+      </div>
+      <div class="circle-sub">TAM · 8 cities · UHNW table spend annually</div>
+    </div>
+    <div class="circle-wrap">
+      <div class="circle c2">
+        <div class="circle-val">£2.4B</div>
+        <div class="circle-lbl">Serviceable<br>market</div>
+      </div>
+      <div class="circle-sub">SAM · SevenRooms-enabled premium venues</div>
+    </div>
+    <div class="circle-wrap">
+      <div class="circle c3">
+        <div class="circle-val">£444M</div>
+        <div class="circle-lbl">SERA<br>Year 5</div>
+      </div>
+      <div class="circle-sub">SOM · GMV target at maturity</div>
+    </div>
+  </div>
+  <div class="market-notes">
+    <div class="mkt-note">
+      <div class="mkt-note-val">29</div>
+      <div class="mkt-note-lbl">Venues already identified & researched across 8 cities</div>
+    </div>
+    <div class="mkt-note">
+      <div class="mkt-note-val">€20k</div>
+      <div class="mkt-note-lbl">Single table on a Solomun Sunday at Pacha Ibiza</div>
+    </div>
+    <div class="mkt-note">
+      <div class="mkt-note-val">€120k</div>
+      <div class="mkt-note-lbl">A bottle of Champagne at Nammos Mykonos</div>
+    </div>
+    <div class="mkt-note">
+      <div class="mkt-note-val">56</div>
+      <div class="mkt-note-lbl">VIP tables at LIV Miami alone (50 banquettes + 6 skyboxes)</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;max-width:1100px;font-size:12px;color:var(--cream3);line-height:1.65;">
+    SERA does not need to capture the global premium nightlife market to be a £370M exit. It needs 7,200 active UHNW members booking 2× per month at £3,000 average across 6 cities. That is achievable before Year 5 without a single paid marketing spend.
+  </div>
+  <div class="slide-num">08 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 9 — GO TO MARKET ══════════ -->
+<section class="slide" id="s9" data-slide="9">
+  <div class="eyebrow">Go-to-Market</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:300;max-width:700px;margin-bottom:8px;">No marketing budget. No ads. Just <em style="color:var(--gold);">the right 300 people</em> inviting the right 300 more.</div>
+  <div class="gtm-layout">
+    <div class="gtm-phases">
+      <div class="phase active">
+        <div class="phase-month">Month 0</div>
+        <div class="phase-content">
+          <div class="phase-title">The Founding 300</div>
+          <div class="phase-body">CEO personally seeds 300 UHNW members. Direct outreach only. No marketing copy. A personal invite from the CEO or a trusted promoter. Attribution set from day one.</div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-month">Month 1</div>
+        <div class="phase-content">
+          <div class="phase-title">Maddox + Tape London Go Live</div>
+          <div class="phase-body">First two venues live. 6 promoters onboarded to LOIS. 252 additional members from promoter invites. CEO monitors every booking personally.</div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-month">Month 3</div>
+        <div class="phase-content">
+          <div class="phase-title">First Bid Event</div>
+          <div class="phase-body">Maddox special night listed as sealed auction. 8 tables. 22+ competing bids expected. Word spreads from anyone who loses a bid. Waitlist opens.</div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-month">Month 4</div>
+        <div class="phase-content">
+          <div class="phase-title">Head of Partnerships Hired</div>
+          <div class="phase-body">3 more London venues live. 400+ active members. HoP takes over venue and promoter pipeline from CEO, who pivots to fundraising and Series A prep.</div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-month">Month 6</div>
+        <div class="phase-content">
+          <div class="phase-title">Ibiza Season Launch</div>
+          <div class="phase-body">Pacha as anchor. Founding members already planning summer. Their attribution follows them. The same members who book Maddox in February are at Solomun in August.</div>
+        </div>
+      </div>
+      <div class="phase">
+        <div class="phase-month">Month 8</div>
+        <div class="phase-content">
+          <div class="phase-title">Dubai + Break-Even</div>
+          <div class="phase-body">White Dubai and Soho Garden DXB live. Business breaks even on London revenue alone before Dubai contributes a single booking.</div>
+        </div>
+      </div>
+    </div>
+    <div class="gtm-right">
+      <div class="gtm-stat-block">
+        <div class="gtm-stat-val">252</div>
+        <div class="gtm-stat-lbl">Founding members · Day 30</div>
+        <div class="gtm-stat-sub">6 promoters × avg 120 clients × 35% activation rate. Without a single line of marketing copy.</div>
+      </div>
+      <div class="gtm-stat-block">
+        <div class="gtm-stat-val">2.0×</div>
+        <div class="gtm-stat-lbl">Bookings per member per month</div>
+        <div class="gtm-stat-sub">Base case. The most sensitive variable in the model. Tracked from Day 30.</div>
+      </div>
+      <div class="gtm-stat-block">
+        <div class="gtm-stat-val">1%</div>
+        <div class="gtm-stat-lbl">Member referral flywheel</div>
+        <div class="gtm-stat-sub">Sofia refers 3 friends. Each spends £3k/month. Sofia earns £1,080/year from three WhatsApp messages. CAC = £0. Forever.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">09 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 10 — VENUES ══════════ -->
+<section class="slide" id="s10" data-slide="10">
+  <div class="eyebrow">Target Venue Portfolio</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,36px);font-weight:300;max-width:700px;">29 venues. 8 cities. Every one researched, priced, and prioritised. <em style="color:var(--gold);">Not a target list. A pipeline.</em></div>
+  <div class="venues-header">
+    <div class="v-stat"><div class="v-stat-val">29</div><div class="v-stat-lbl">Total venues identified</div></div>
+    <div class="v-stat"><div class="v-stat-val">8</div><div class="v-stat-lbl">Cities across 3 continents</div></div>
+    <div class="v-stat"><div class="v-stat-val">£6.6k</div><div class="v-stat-lbl">Highest Sat min (Pacha Ibiza)</div></div>
+    <div class="v-stat"><div class="v-stat-val">3</div><div class="v-stat-lbl">P1 venues with confirmed SevenRooms</div></div>
+  </div>
+  <div class="venues-grid">
+    <div class="city-col">
+      <div class="city-name">London</div>
+      <div class="venue-chip p1">Maddox</div>
+      <div class="venue-chip p1">Tape London</div>
+      <div class="venue-chip p1">Cirque le Soir</div>
+      <div class="venue-chip p1">MNKY HSE</div>
+      <div class="venue-chip p2">Annabel's</div>
+      <div class="venue-chip p2">Libertine</div>
+      <div class="venue-chip p2">Toy Room</div>
+      <div class="venue-chip p3">The Box Soho</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Dubai</div>
+      <div class="venue-chip p1">White Dubai</div>
+      <div class="venue-chip p1">Soho Garden DXB</div>
+      <div class="venue-chip p1">Billionaire Mansion</div>
+      <div class="venue-chip p2">BASE Dubai</div>
+      <div class="venue-chip p2">Armani/Privé</div>
+      <div class="venue-chip p2">Zero Gravity</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Ibiza</div>
+      <div class="venue-chip p1">Pacha Ibiza</div>
+      <div class="venue-chip p1">Ushuaïa</div>
+      <div class="venue-chip p1">Hï Ibiza</div>
+      <div class="venue-chip p2">Amnesia</div>
+      <div class="venue-chip p2">Scorpios</div>
+      <div class="venue-chip p3">DC-10</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Saint Tropez</div>
+      <div class="venue-chip p1">Les Caves du Roy</div>
+      <div class="venue-chip p1">VIP Room ST</div>
+      <div class="venue-chip p2">Nikki Beach</div>
+      <div class="venue-chip p2">Gaio</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Monaco</div>
+      <div class="venue-chip p1">Jimmy'z Monte-Carlo</div>
+      <div class="venue-chip p1">Twiga Monaco</div>
+      <div class="venue-chip p2">Sass Café</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Italy</div>
+      <div class="venue-chip p1">Billionaire Porto Cervo</div>
+      <div class="venue-chip p1">Phi Beach</div>
+      <div class="venue-chip p2">Twiga Porto Cervo</div>
+      <div class="venue-chip p2">Just Cavalli Milan</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Mykonos</div>
+      <div class="venue-chip p1">Nammos</div>
+      <div class="venue-chip p1">Scorpios</div>
+      <div class="venue-chip p2">Cavo Paradiso</div>
+      <div class="venue-chip p2">Bonbonniere</div>
+    </div>
+    <div class="city-col">
+      <div class="city-name">Miami</div>
+      <div class="venue-chip p1">LIV Miami</div>
+      <div class="venue-chip p1">E11even</div>
+      <div class="venue-chip p2">Story Miami</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:16px;margin-top:12px;font-family:'DM Mono',monospace;font-size:9px;">
+    <span style="color:var(--green);">■ P1 — Launch priority</span>
+    <span style="color:var(--amber);">■ P2 — Year 2</span>
+    <span style="color:var(--cream4);">■ P3 — Year 3</span>
+  </div>
+  <div class="slide-num">10 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 11 — FINANCIALS ══════════ -->
+<section class="slide" id="s11" data-slide="11">
+  <div class="eyebrow">Financial Projections</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,36px);font-weight:300;max-width:700px;margin-bottom:4px;">Honest numbers. £3,000 average spend. 2.5% monthly churn applied throughout.</div>
+  <div class="fin-kpis">
+    <div class="fin-kpi">
+      <div class="fin-year">Year 1 · 2026</div>
+      <div class="fin-rev">£1.55M</div>
+      <div class="fin-gmv">£34.5M GMV</div>
+      <div class="fin-margin">82% EBITDA margin</div>
+      <div class="fin-cities">London + Ibiza + Dubai soft</div>
+    </div>
+    <div class="fin-kpi">
+      <div class="fin-year">Year 2 · 2027</div>
+      <div class="fin-rev">£5.10M</div>
+      <div class="fin-gmv">£89M GMV</div>
+      <div class="fin-margin">70% EBITDA margin</div>
+      <div class="fin-cities">4 cities · ~1,290 members</div>
+    </div>
+    <div class="fin-kpi" style="background:var(--gold3);border:0.5px solid rgba(201,168,76,0.2);">
+      <div class="fin-year">Year 3 · 2028</div>
+      <div class="fin-rev">£14.2M</div>
+      <div class="fin-gmv">£185M GMV</div>
+      <div class="fin-margin">71% EBITDA margin</div>
+      <div class="fin-cities">6 cities · ~2,800 members</div>
+    </div>
+    <div class="fin-kpi">
+      <div class="fin-year">Year 4 · 2029</div>
+      <div class="fin-rev">£23.2M</div>
+      <div class="fin-gmv">£295M GMV</div>
+      <div class="fin-margin">69% EBITDA margin</div>
+      <div class="fin-cities">6+ cities · ~5,200 members</div>
+    </div>
+    <div class="fin-kpi">
+      <div class="fin-year">Year 5 · 2030</div>
+      <div class="fin-rev">£37M</div>
+      <div class="fin-gmv">£444M GMV</div>
+      <div class="fin-margin">78% EBITDA margin</div>
+      <div class="fin-cities">6+ cities · ~7,200 members</div>
+    </div>
+  </div>
+  <div class="fin-bar-wrap">
+    <div class="fin-bar-row">
+      <div class="fin-bar-lbl">Y1</div>
+      <div class="fin-bar-track"><div class="fin-bar-fill" style="width:4.2%;"></div></div>
+      <div class="fin-bar-val">£1.55M</div>
+    </div>
+    <div class="fin-bar-row">
+      <div class="fin-bar-lbl">Y2</div>
+      <div class="fin-bar-track"><div class="fin-bar-fill" style="width:13.8%;"></div></div>
+      <div class="fin-bar-val">£5.10M</div>
+    </div>
+    <div class="fin-bar-row">
+      <div class="fin-bar-lbl">Y3</div>
+      <div class="fin-bar-track"><div class="fin-bar-fill" style="width:38.4%;"></div></div>
+      <div class="fin-bar-val">£14.2M</div>
+    </div>
+    <div class="fin-bar-row">
+      <div class="fin-bar-lbl">Y4</div>
+      <div class="fin-bar-track"><div class="fin-bar-fill" style="width:62.7%;"></div></div>
+      <div class="fin-bar-val">£23.2M</div>
+    </div>
+    <div class="fin-bar-row">
+      <div class="fin-bar-lbl">Y5</div>
+      <div class="fin-bar-track"><div class="fin-bar-fill" style="width:100%;"></div></div>
+      <div class="fin-bar-val">£37.0M</div>
+    </div>
+  </div>
+  <div class="fin-assumptions">
+    <div class="fin-ass"><strong>Avg table spend:</strong> £3,000 London · £3,800 Ibiza · £1,900 Dubai · £4,200 Mykonos. Not inflated to make the model work.</div>
+    <div class="fin-ass"><strong>Blended rate:</strong> Y1 3.7% → Y3 7.8% → Y5 8.8%. Expands as booking mix shifts from promoter-active (2%) to direct (8%).</div>
+    <div class="fin-ass"><strong>Churn:</strong> 2.5%/month applied throughout. Break-even Month 8–9 on London alone, before Dubai or Ibiza contribute.</div>
+  </div>
+  <div class="slide-num">11 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 12 — WHY NOW ══════════ -->
+<section class="slide" id="s12" data-slide="12">
+  <div class="eyebrow">Why Now</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,40px);font-weight:300;max-width:700px;margin-bottom:8px;">Four conditions that make 2026 the <em style="color:var(--gold);">only right time</em> to build this.</div>
+  <div class="whynow-grid">
+    <div class="wn-card accent">
+      <div class="wn-title">SevenRooms API Is Open</div>
+      <div class="wn-body">SevenRooms confirmed open API for third-party integrations. <strong>This window may not stay open.</strong> As they build out their own consumer product, third-party access may become restricted. Building now — and formalising the API partnership — creates a legal wall around the moat before anyone else tries to climb it.</div>
+    </div>
+    <div class="wn-card">
+      <div class="wn-title">UHNW Mobile Behaviour Has Shifted</div>
+      <div class="wn-body">Post-2020, even the most traditionally-serviced clients expect the Uber experience. <strong>The same person who has a Maybach has Deliveroo on their phone.</strong> The reluctance to book premium services via app has collapsed. The market is behaviourally ready in a way it wasn't five years ago.</div>
+    </div>
+    <div class="wn-card">
+      <div class="wn-title">No Credible Competitor Exists</div>
+      <div class="wn-body">OpenTable and Resy are restaurant-focused with no VIP table, bid event, or promoter attribution model. Concierge services (Quintessentially, Pure Entertainment) are human-powered and cannot scale. <strong>The SevenRooms integration layer has never been built on the consumer side.</strong> This is a genuine white space.</div>
+    </div>
+    <div class="wn-card accent">
+      <div class="wn-title">SEIS / EIS Window</div>
+      <div class="wn-body">At £10M pre-money, SERA qualifies for SEIS and EIS. Seed investors claim <strong>50% income tax relief on SEIS</strong> and 30% on EIS — with capital gains disposal and loss relief on top. For a UK angel or family office, the effective cost of a £1.5M seed investment is £750,000. This is a structural fundraising advantage that exists now and may not at Series A scale.</div>
+    </div>
+  </div>
+  <div class="slide-num">12 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 13 — TEAM ══════════ -->
+<section class="slide" id="s13" data-slide="13">
+  <div class="eyebrow">The Team</div>
+  <div style="font-family:'Cormorant Garamond',serif;font-size:clamp(22px,2.8vw,36px);font-weight:300;max-width:700px;margin-bottom:8px;">Three people. Exactly the right three. <em style="color:var(--gold);">No superfluous headcount.</em></div>
+  <div class="team-layout">
+    <div class="team-card lead">
+      <div class="team-role">Chief Executive Officer</div>
+      <div class="team-equity">85%</div>
+      <div class="team-owns">
+        <strong>The relationships that matter:</strong>
+        Venue partnerships · LOIS promoter programme · Investor relations · The founding 300 members. This is a business built entirely on warm relationships. The CEO owns the network that makes it possible.
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Chief Technology Officer</div>
+      <div class="team-equity">10%</div>
+      <div class="team-owns">
+        <strong>The technical moat:</strong>
+        SevenRooms API integration · Payment processing (Stripe) · Bid auction engine · Royalty calculator · Attribution system. The CTO owns the infrastructure that makes SERA impossible to replicate.
+      </div>
+    </div>
+    <div class="team-card">
+      <div class="team-role">Lead Engineer</div>
+      <div class="team-equity">3–5%</div>
+      <div class="team-owns">
+        <strong>The product:</strong>
+        iOS app · Live SVG floor maps · Promoter CRM dashboard · App Store deployment. EMI options — aligned on the same outcome as the founders.
+      </div>
+    </div>
+  </div>
+  <div class="hire-section">
+    <div class="hire-hdr">
+      <div class="hire-hdr-cell">Post-seed hire</div>
+      <div class="hire-hdr-cell">Month</div>
+      <div class="hire-hdr-cell">Salary</div>
+      <div class="hire-hdr-cell">Options</div>
+      <div class="hire-hdr-cell">Priority</div>
+    </div>
+    <div class="hire-row">
+      <div class="hire-cell">Head of Partnerships</div>
+      <div class="hire-cell">Month 4</div>
+      <div class="hire-cell">£85–95k</div>
+      <div class="hire-cell">1–1.5%</div>
+      <div class="hire-cell" style="color:var(--green);">Critical — Maddox's GM picks up the phone for this person</div>
+    </div>
+    <div class="hire-row">
+      <div class="hire-cell">City Manager — Dubai</div>
+      <div class="hire-cell">Month 8</div>
+      <div class="hire-cell">£55–65k</div>
+      <div class="hire-cell">0.4%</div>
+      <div class="hire-cell">Knows White Dubai + Soho Garden management on-ground</div>
+    </div>
+    <div class="hire-row">
+      <div class="hire-cell">City Manager — Ibiza</div>
+      <div class="hire-cell">Month 8</div>
+      <div class="hire-cell">£40–50k seasonal</div>
+      <div class="hire-cell">0.3%</div>
+      <div class="hire-cell">3+ seasons · Knows Pacha + Ushuaïa team personally</div>
+    </div>
+    <div class="hire-row">
+      <div class="hire-cell">Engineer #2</div>
+      <div class="hire-cell">Month 10</div>
+      <div class="hire-cell">£100–120k</div>
+      <div class="hire-cell">0.5%</div>
+      <div class="hire-cell">Bid engine · Royalty system · Pressure off CTO</div>
+    </div>
+  </div>
+  <div class="slide-num">13 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 14 — THE ASK ══════════ -->
+<section class="slide" id="s14" data-slide="14">
+  <div class="eyebrow">The Ask</div>
+  <div class="ask-layout">
+    <div class="ask-main">
+      <div class="ask-amount">£1.5M</div>
+      <div class="ask-valuation">at £10M pre-money · 13% dilution · SEIS / EIS qualifying</div>
+      <div class="rule-full"></div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--cream4);text-transform:uppercase;margin-bottom:12px;">Use of funds</div>
+      <div class="ask-uses">
+        <div class="ask-use-row"><span>Head of Partnerships (Month 4)</span><span>£90,000</span></div>
+        <div class="ask-use-row"><span>Technology infrastructure (AWS, Stripe, SevenRooms)</span><span>£120,000</span></div>
+        <div class="ask-use-row"><span>Ibiza season launch (Jun–Sep Year 1)</span><span>£80,000</span></div>
+        <div class="ask-use-row"><span>Dubai soft launch</span><span>£60,000</span></div>
+        <div class="ask-use-row"><span>Legal & compliance (SevenRooms agreement, trademark, GDPR)</span><span>£80,000</span></div>
+        <div class="ask-use-row"><span>Working capital — 18 months runway</span><span>£1,070,000</span></div>
+        <div class="ask-use-row total"><span>Total</span><span>£1,500,000</span></div>
+      </div>
+      <div class="seis-note">
+        SEIS / EIS advance assurance applied before close.<br>
+        SEIS investors claim 50% income tax relief · EIS 30%.<br>
+        Effective cost of £1.5M seed round to a UK angel: ~£750,000.
+      </div>
+    </div>
+    <div class="ask-right">
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--cream4);text-transform:uppercase;margin-bottom:12px;">Milestones this raise funds</div>
+      <div class="ask-milestones">
+        <div class="ask-milestone">
+          <div class="ask-ms-month">Month 1</div>
+          <div class="ask-ms-content">
+            <div class="ask-ms-title">Maddox + Tape London live. 252 members activated.</div>
+            <div class="ask-ms-body">First real bookings. CEO monitors every one.</div>
+          </div>
+        </div>
+        <div class="ask-milestone">
+          <div class="ask-ms-month">Month 3</div>
+          <div class="ask-ms-content">
+            <div class="ask-ms-title">First bid event. GMV proof of concept.</div>
+            <div class="ask-ms-body">Solomun night. 8 tables. Winning bids prove the auction model.</div>
+          </div>
+        </div>
+        <div class="ask-milestone">
+          <div class="ask-ms-month">Month 6</div>
+          <div class="ask-ms-content">
+            <div class="ask-ms-title">Series A data. £17M+ annualised GMV.</div>
+            <div class="ask-ms-body">Close £8M Series A at £65M pre. Expand to 4 cities.</div>
+          </div>
+        </div>
+        <div class="ask-milestone">
+          <div class="ask-ms-month">Month 8</div>
+          <div class="ask-ms-content">
+            <div class="ask-ms-title">Break-even. London alone.</div>
+            <div class="ask-ms-body">Before Dubai generates a single booking. Conservatively modelled.</div>
+          </div>
+        </div>
+        <div class="ask-milestone" style="background:var(--gold3);border:0.5px solid rgba(201,168,76,0.2);">
+          <div class="ask-ms-month" style="color:var(--gold2);">Year 5</div>
+          <div class="ask-ms-content">
+            <div class="ask-ms-title" style="color:var(--gold2);">£296–370M exit.</div>
+            <div class="ask-ms-body">8–10× ARR. Strategic acquirer or IPO.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">14 / 15</div>
+</section>
+
+<!-- ══════════ SLIDE 15 — EXIT / CLOSE ══════════ -->
+<section class="slide" id="s15" data-slide="15">
+  <div class="eyebrow">Exit Landscape</div>
+  <div class="exit-layout">
+    <div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--cream4);text-transform:uppercase;margin-bottom:12px;">Comparable transactions</div>
+      <div class="exit-comps">
+        <div class="comp-row" style="border-bottom:0.5px solid rgba(245,240,232,0.04);">
+          <div class="comp-name">OpenTable</div>
+          <div class="comp-vals">
+            <div class="comp-exit">$2.7B · Booking Holdings</div>
+            <div class="comp-multiple">10× ARR · 75% gross margin</div>
+          </div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-name">Resy</div>
+          <div class="comp-vals">
+            <div class="comp-exit">~$600M · American Express</div>
+            <div class="comp-multiple">12× ARR · UHNW dining data</div>
+          </div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-name">Tock</div>
+          <div class="comp-vals">
+            <div class="comp-exit">~$400M · Squarespace</div>
+            <div class="comp-multiple">9× ARR · 85% gross margin</div>
+          </div>
+        </div>
+        <div class="comp-row">
+          <div class="comp-name">SevenRooms</div>
+          <div class="comp-vals">
+            <div class="comp-exit">$1.2B est. · Series C</div>
+            <div class="comp-multiple">15× ARR est. · private</div>
+          </div>
+        </div>
+        <div class="comp-row sera">
+          <div class="comp-name gold">SERA — Year 5</div>
+          <div class="comp-vals">
+            <div class="comp-exit">£296–370M</div>
+            <div class="comp-multiple">8–10× ARR · 98% gross margin · IPO or strategic</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:20px;font-size:12px;color:var(--cream3);line-height:1.65;">
+        SERA's 98% gross margin is materially higher than every comparable. Higher margin should command a higher multiple. Conservative modelling uses 8–10× — well below SevenRooms' last known implied multiple.
+      </div>
+    </div>
+    <div class="exit-right">
+      <div class="exit-headline">
+        The platform that owns the UHNW nightlife relationship is worth <em>north of £300M</em> to the right acquirer.
+      </div>
+      <div style="font-size:13px;color:var(--cream3);line-height:1.7;margin-bottom:24px;">
+        SERA owns the member relationship, the venue relationship, and the promoter relationship simultaneously. No comparable owns all three. That triple lock makes SERA uniquely valuable to any acquirer who wants to own the premium hospitality data layer.
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:0.18em;color:var(--cream4);text-transform:uppercase;margin-bottom:12px;">Strategic acquirers</div>
+      <div class="exit-acquirers">
+        <div class="acquirer"><strong>Booking Holdings</strong>OpenTable parent. Wants nightlife. Has the distribution.</div>
+        <div class="acquirer"><strong>American Express</strong>Acquired Resy. Wants UHNW nightlife data to complete the picture.</div>
+        <div class="acquirer"><strong>LVMH</strong>Lifestyle ecosystem play. Connects to the hotel, the restaurant, the brand.</div>
+      </div>
+      <div style="margin-top:20px;padding:20px 24px;border:0.5px solid rgba(201,168,76,0.25);background:var(--gold3);">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold2);margin-bottom:6px;font-style:italic;">"Sera" — evening in Italian.</div>
+        <div style="font-size:12px;color:var(--cream3);line-height:1.6;">The go-to platform to book VIP tables at the world's best clubs. Open the app. See the floor. Book the table. Say your name at the door.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">15 / 15</div>
+</section>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const navDotsEl = document.getElementById('navDots');
+const navCounter = document.getElementById('navCounter');
+
+// Show counter on mobile, dots on desktop
+function updateNavMode() {
+  const isMobile = window.innerWidth <= 600;
+  navDotsEl.style.display = isMobile ? 'none' : 'flex';
+  navCounter.style.display = isMobile ? 'block' : 'none';
+}
+updateNavMode();
+window.addEventListener('resize', updateNavMode);
+
+// Build nav dots
+slides.forEach((s, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => s.scrollIntoView({ behavior: 'smooth' });
+  navDotsEl.appendChild(dot);
+});
+
+function setActive(idx) {
+  document.querySelectorAll('.nav-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+  });
+  navCounter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+}
+
+// Update on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const idx = Array.from(slides).indexOf(entry.target);
+      setActive(idx);
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-10% 0px -10% 0px' });
+
+slides.forEach(s => observer.observe(s));
+
+// Keyboard navigation (desktop)
+document.addEventListener('keydown', (e) => {
+  const active = document.querySelector('.nav-dot.active');
+  const dots = document.querySelectorAll('.nav-dot');
+  const idx = Array.from(dots).indexOf(active);
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    if (idx < slides.length - 1) slides[idx + 1].scrollIntoView({ behavior: 'smooth' });
+  }
+  if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    if (idx > 0) slides[idx - 1].scrollIntoView({ behavior: 'smooth' });
+  }
+});
+</script>
+</body>
+</html>
